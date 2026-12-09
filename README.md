@@ -48,8 +48,8 @@ cd moreswitchtracker
 
 ## 文档 / Docs
 
-- 中文说明：[`使用说明.txt`](使用说明.txt)（各版本分支内）
-- English guide: [`使用说明_EN.txt`](使用说明_EN.txt)
+- 中文说明：[`使用说明.txt`](https://github.com/heiheids/moreswitchtracker/blob/26.4-fabric/使用说明.txt)（各版本分支内都有）
+- English guide: [`使用说明_EN.txt`](https://github.com/heiheids/moreswitchtracker/blob/26.4-fabric/使用说明_EN.txt)
 - 更新记录 / Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 - 截图 / Screenshots: [`docs/screenshots`](docs/screenshots)
 
