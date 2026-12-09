@@ -12,19 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          ref: 1.21.1-neoforge
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-
       - name: Build
         run: chmod +x gradlew && ./gradlew build --stacktrace
-
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
@@ -37,25 +35,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          ref: 26.3-fabric
       - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-
       - name: Build
-        working-directory: versions/26.3-fabric
         run: chmod +x gradlew && ./gradlew build --stacktrace
-
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: moreswitchtracker-fabric-26.3
-          path: versions/26.3-fabric/build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: error
 
   neoforge-26-3:
@@ -63,23 +58,66 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          ref: 26.3-neoforge
       - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-
       - name: Build
-        working-directory: versions/26.3-neoforge
         run: chmod +x gradlew && ./gradlew build --stacktrace
-
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: moreswitchtracker-neoforge-26.3
-          path: versions/26.3-neoforge/build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: warn
+
+  fabric-26-4:
+    name: Fabric 26.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 26.4-fabric
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: chmod +x gradlew && ./gradlew build --stacktrace
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: moreswitchtracker-fabric-26.4
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+  neoforge-26-4:
+    name: NeoForge 26.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 26.4-neoforge
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: chmod +x gradlew && ./gradlew build --stacktrace
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: moreswitchtracker-neoforge-26.4
+          path: build/libs/*.jar
+          if-no-files-found: error

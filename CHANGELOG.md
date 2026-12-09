@@ -16,6 +16,27 @@
 
 26.3 用武器的 `ATTACK_RANGE` 组件（剑 3 格 / 矛 4.5 格 / 创造 5 格）；1.21.1 没有该组件，用实体交互距离（生存 3 格 / 创造 5 格）。
 
+### 26.4 Fabric 适配
+
+新增 26.4-Fabric 工程（`26.4-Fabric/`），与 26.3 同一份源码，按 26.4 的 API 改动调整：
+
+- GUI 渲染：`Screen.extractRenderState` / `AbstractWidget.extractWidgetRenderState` 去掉鼠标与 partialTick 参数，改为从 `GuiGraphicsExtractor.mouseX()/mouseY()` 取光标；`AbstractWidget.visible` 改为 `setVisible(...)`。
+- HUD：`HudElement.extractRenderState(GuiGraphicsExtractor)` 不再带 `DeltaTracker`，需要的 partialTick 从 `Minecraft.getDeltaTracker()` 取。
+- 聊天界面 `@` 提及列表的 mixin 跟随新的 `extractRenderState` 签名。
+- `GuiRenderer.enableScissor` 改名为 `tryEnableScissor` 且返回 boolean，自由界面缩放的 mixin 已适配。
+- `SoundManager.INTENTIONALLY_EMPTY_SOUND_EVENT` 移除，流浪商人提示音改用 `Holder.direct(...)`。
+- 构建链：Loom 1.19.7 + Gradle 9.8.2 + Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4。
+
+验证：26.4 客户端启动无 mixin 报错；客户端 GameTest 实测攻击距离高亮（2.37 格僵尸亮、3.73 格不亮、村民不亮、空手不亮）。
+
+### 26.4 NeoForge 适配
+
+新增 26.4-NeoForge 工程（`26.4-NeoForge/`），源码改动与 26.4-Fabric 相同（GUI/HUD/聊天/剪刀/提示音的 API 迁移），平台层改用 NeoForge 26.4.0.0-beta + FancyModLoader 13。
+
+过程中发现一个 26.4 NeoForge 的坑：`neoforge.mods.toml` 里已弃用的 `logoFile` 不只是警告，它会让标题界面的朗读（narration）触发 `Component.visitUnbounded` 空指针并直接崩溃客户端。改用 `iconFile` 后启动完全正常。
+
+验证：26.4 NeoForge 客户端启动无 mixin 报错，模组 1.2.8 正常加载（16 个开关 + 三选项卡）。
+
 ### 验证
 
 26.3 Fabric 用 Fabric 客户端 GameTest 真机跑过：超平坦世界，依次验证——
