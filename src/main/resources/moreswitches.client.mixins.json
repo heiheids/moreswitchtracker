@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.heishandashu.moreswitches.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "environment": "client",
+  "client": [
+    "MixinMultiPlayerGameMode",
+    "MixinMinecraftFullscreen",
+    "MixinMinecraftEntityOutline",
+    "MixinClientLevelParticles",
+    "MixinLightSampling",
+    "MixinLightSamplingOuter",
+    "MixinPackCompatibility",
+    "MixinCampfireBlock",
+    "MixinTutorial",
+    "MixinPackSelectionEntry",
+    "MixinRecipeToast",
+    "MixinSoundEngine",
+    "MixinLocalPlayerDrop",
+    "MixinWindowFreeGuiScale",
+    "MixinGuiRendererFreeGuiScale",
+    "MixinLevelRendererOutline"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
