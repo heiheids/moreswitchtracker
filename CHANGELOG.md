@@ -43,6 +43,14 @@
 开关关闭不亮、开启后 2.8 格僵尸亮、同距离村民不亮、牛不亮、僵尸走远 8 格立刻不亮、回到 2.8 格重新亮、
 空手不亮、生存模式 4.0 格剑不亮而矛亮（3.0 vs 4.5 格）、开关关闭全部熄灭。截图确认轮廓为白色发光描边。
 
+
+### 26.4.1 Fabric / NeoForge 适配
+
+Windows 版 26.4.1 的 Fabric 与 NeoForge 两份全新实例新增适配：
+
+- 26.4.1-Fabric：Loom 1.19.7、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1，`fabric.mod.json` 依赖改为 `minecraft: ~26.4.1`。启动无 mixin 报错；GameTest 实测攻击距离高亮（近处僵尸亮、远处不亮、村民不亮、空手不亮）。
+- 26.4.1-NeoForge：NeoForge 26.4.1.3-beta、FancyModLoader 13，`minecraft_version_range=[26.4.1]`、`neo_version_range=[26.4.1.0-beta,)`。HUD 层注册 API 在 26.4.1 改名换类：`RegisterGuiLayersEvent` → `RegisterHudLayersEvent`，`GuiLayer` → `HudLayer`（方法 `render(GuiGraphicsExtractor)` 不变），已迁移。启动无 mixin 报错。
+- 文档同步补上 26.4.1 两个版本。
 ## 1.2.7 — 2026-11-25
 
 ### 新增：更多自定义选项卡

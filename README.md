@@ -19,6 +19,8 @@ Every game version lives on its **own branch**, and the branch root is the compl
 | [`26.3-neoforge`](https://github.com/heiheids/moreswitchtracker/tree/26.3-neoforge) | 26.3 | NeoForge | 25 | `moreswitchtracker-neoforge-26.3-1.2.8.jar` |
 | [`26.4-fabric`](https://github.com/heiheids/moreswitchtracker/tree/26.4-fabric) | 26.4 | Fabric | 25 | `moreswitchtracker-fabric-26.4-1.2.8.jar` |
 | [`26.4-neoforge`](https://github.com/heiheids/moreswitchtracker/tree/26.4-neoforge) | 26.4 | NeoForge | 25 | `moreswitchtracker-neoforge-26.4-1.2.8.jar` |
+| [`26.4.1-fabric`](https://github.com/heiheids/moreswitchtracker/tree/26.4.1-fabric) | 26.4.1 | Fabric | 25 | `moreswitchtracker-fabric-26.4.1-1.2.8.jar` |
+| [`26.4.1-neoforge`](https://github.com/heiheids/moreswitchtracker/tree/26.4.1-neoforge) | 26.4.1 | NeoForge | 25 | `moreswitchtracker-neoforge-26.4.1-1.2.8.jar` |
 
 ```bash
 git clone --branch 26.4-fabric https://github.com/heiheids/moreswitchtracker.git
